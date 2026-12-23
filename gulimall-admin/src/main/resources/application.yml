@@ -34,7 +34,7 @@ spring:
       enabled: true
   redis:
     open: false # 是否开启 redis 缓存（false 时不依赖 Redis 服务）
-    database: 0
+    database: 3
     host: localhost
     port: 6379
     password:
