@@ -1,0 +1,85 @@
+server:
+  port: 1080
+  tomcat:
+    uri-encoding: UTF-8
+
+spring:
+  application:
+    name: gulimall-admin
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://192.168.30.3:3306/gulimall?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+      username: root
+      password: root
+      initial-size: 10
+      max-active: 100
+      min-idle: 10
+      max-wait: 60000
+      pool-prepared-statements: true
+      max-open-prepared-statements: 20
+      time-between-eviction-runs-millis: 60000
+      min-evictable-idle-time-millis: 300000
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+      enabled: true
+  redis:
+    open: false # 是否开启 redis 缓存（false 时不依赖 Redis 服务）
+    database: 0
+    host: localhost
+    port: 6379
+    password:
+    timeout: 6000ms
+
+mybatis-plus:
+  # 使用 classpath* 扫描所有业务子模块及后台管理模块中的 mapper xml
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.young.gulimall.admin.modules.*.entity
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    jdbc-type-for-null: 'null'
+
+# 后台管理模块配置
+renren:
+  redis:
+    open: false
+  shiro:
+    redis: false
+  jwt:
+    secret: f4e2e52034348f86b67cde581c0f9eb5[www.renren.io]
+    expire: 604800
+    header: token
+
+# 阿里云 OSS 配置（建议生产环境通过环境变量注入密钥）
+aliyun:
+  oss:
+    access-key: ${ALIYUN_OSS_ACCESS_KEY:LTAI5tN4uLwF9pjE7auo88gL}
+    secret-key: ${ALIYUN_OSS_SECRET_KEY:e08QzSMH96rDAUFkMySMTCEgcY8BpR}
+    endpoint: ${ALIYUN_OSS_ENDPOINT:oss-cn-hangzhou.aliyuncs.com}
+    bucket: ${ALIYUN_OSS_BUCKET:guli-mall-lxy}
+
+# 原优惠券模块测试配置项（保留兼容）
+coupon:
+  user:
+    name: lxy
+    age: 18
+
+logging:
+  level:
+    com.young.gulimall: debug
